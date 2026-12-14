@@ -128,15 +128,15 @@
 
   // 7. Photo changer: choose your own photo for each frame. Saved in this browser.
   var PHOTOS = [
-    { key: 'bookPhoto', label: 'Book page photo', src: 'images/photo-polaroid.jpg' },
-    { key: 'fireplace', label: 'Letter photo (fireplace)', src: 'images/photo-fireplace.jpg' },
-    { key: 'hug', label: 'Letter photo (hug)', src: 'images/photo-hug.jpg' },
-    { key: 'film1', label: 'Film strip photo 1', src: 'images/film-1.jpg' },
-    { key: 'film2', label: 'Film strip photo 2', src: 'images/film-2.jpg' },
-    { key: 'film3', label: 'Film strip photo 3', src: 'images/film-3.jpg' },
-    { key: 'film4', label: 'Film strip photo 4', src: 'images/film-4.jpg' },
-    { key: 'film5', label: 'Film strip photo 5', src: 'images/film-5.jpg' },
-    { key: 'elevator', label: 'Stamp card photo', src: 'images/photo-elevator.jpg' }
+    { key: 'bookPhoto', label: 'Book page photo', src: 'photo-polaroid.jpg' },
+    { key: 'fireplace', label: 'Letter photo (fireplace)', src: 'photo-fireplace.jpg' },
+    { key: 'hug', label: 'Letter photo (hug)', src: 'photo-hug.jpg' },
+    { key: 'film1', label: 'Film strip photo 1', src: 'film-1.jpg' },
+    { key: 'film2', label: 'Film strip photo 2', src: 'film-2.jpg' },
+    { key: 'film3', label: 'Film strip photo 3', src: 'film-3.jpg' },
+    { key: 'film4', label: 'Film strip photo 4', src: 'film-4.jpg' },
+    { key: 'film5', label: 'Film strip photo 5', src: 'film-5.jpg' },
+    { key: 'elevator', label: 'Stamp card photo', src: 'photo-elevator.jpg' }
   ];
   var STORE_KEY = 'birthday-photos-v1';
 
