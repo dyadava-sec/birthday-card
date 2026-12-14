@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 /* Stop iPhone Safari from enlarging text on the scaled-down page */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: #722525;
   color: #f4ecea;
@@ -375,9 +375,12 @@ html.locked .pe-fab { display: none; }
 }
 .pe-card button:focus-visible, .photo-edit-btn:focus-visible { outline: 2px solid #912200; outline-offset: 2px; }
 
-/* Hearts drifting up */
+/* Hearts drifting up - drawn as a fixed-size shape so phones can never blow them up */
 .heart-particle {
-  position: absolute; bottom: -40px; font-size: 22px; color: #e88a8a; opacity: .8;
+  position: absolute; bottom: -40px; width: 20px; height: 18px;
+  font-size: 0; color: transparent; opacity: .8;
+  background: #e88a8a;
+  clip-path: path('M10 17 C3 11 0 7.5 0 4.5 C0 2 2 0 4.5 0 C6.5 0 9 1.5 10 3.5 C11 1.5 13.5 0 15.5 0 C18 0 20 2 20 4.5 C20 7.5 17 11 10 17Z');
   animation: rise linear forwards; user-select: none;
 }
 @keyframes rise {
