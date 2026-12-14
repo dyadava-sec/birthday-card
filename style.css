@@ -386,6 +386,12 @@ html.locked .pe-fab { display: none; }
   100% { transform: translate(var(--drift), -110vh) rotate(var(--spin)); opacity: 0; }
 }
 
+/* Phones: space the sections apart so you scroll through them one by one */
+@media (max-width: 767px) {
+  .canvas { margin-bottom: var(--mgap, 0px); }
+  .stamp { margin-bottom: calc(var(--mgap, 0px) * 0.3); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; filter: none; scale: 1; translate: none; }
