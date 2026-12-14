@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <meta name="claude:search" content="An animated birthday card web page in a dark red scrapbook style. It opens with a cover card that a visitor clicks, then scrolls through a photo book, love letters, a film strip, a stamp card, and a cassette. Other names: birthday scrapbook, digital birthday card, animated birthday greeting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Patrick+Hand&family=Playfair+Display:wght@700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-layer" aria-hidden="true"></div>
+
+<main class="stage">
+
+  <!-- 0. COVER (first screen). Click it to open the card and scroll into the story. -->
+  <section class="canvas cover" id="cover" role="button" tabindex="0" aria-label="Open the birthday card">
+    <img class="abs c-art" data-img="cover" src="images/cover.png" alt="Happy Birthday card with a camera, an envelope and a bouquet. Click me!">
+    <span class="abs c-arrow" aria-hidden="true">&#8595;</span>
+  </section>
+
+  <!-- 1. OPENING BOOK SPREAD -->
+  <section class="canvas book" id="book">
+    <div class="abs page page-left"></div>
+    <div class="abs page page-right"></div>
+    <span class="abs ring" style="top:129px"></span>
+    <span class="abs ring" style="top:424px"></span>
+    <span class="abs ring" style="top:729px"></span>
+
+    <span class="abs bk-num reveal" data-text="age">20</span>
+    <img class="abs bk-cup reveal" data-img="cupcake" src="images/cupcake.png" alt="">
+    <p class="abs bk-text reveal" data-text="bookGreeting"></p>
+
+    <div class="abs bk-ribbon"></div>
+    <div class="abs bk-polaroid reveal float">
+      <img data-img="bookPhoto" src="images/photo-polaroid.jpg" alt="">
+    </div>
+    <div class="abs bk-tag reveal"><span data-text="favorite">Favorite person</span></div>
+    <img class="abs bk-heart reveal beat" src="images/stickers/book-heart.png" alt="">
+    <img class="abs bk-stars reveal spin-slow" src="images/stickers/book-stars.png" alt="">
+    <p class="abs bk-love reveal" data-text="loveYou"></p>
+  </section>
+
+  <!-- 2. LETTERS -->
+  <section class="canvas letters" id="letters">
+    <img class="abs lt-env reveal from-left" src="images/stickers/letters-envelope.png" alt="">
+    <div class="abs lt-frame reveal from-left float-slow">
+      <img data-img="fireplace" src="images/photo-fireplace.jpg" alt="">
+    </div>
+    <p class="abs lt-text1 reveal from-right" data-text="letter1"></p>
+
+    <div class="abs lt-frame2 reveal from-right float-slow">
+      <img data-img="hug" src="images/photo-hug.jpg" alt="">
+      <span class="tape tape-a"></span>
+      <span class="tape tape-b"></span>
+    </div>
+    <img class="abs lt-star spin-slow" src="images/stickers/letters-star.png" alt="">
+    <p class="abs lt-text2 reveal from-left" data-text="letter2"></p>
+  </section>
+
+  <!-- 3. FILM STRIP -->
+  <section class="canvas film" id="film">
+    <div class="abs fl-strip reveal">
+      <img class="fl-f" style="left:68px" data-img="film1" src="images/film-1.jpg" alt="">
+      <img class="fl-f" style="left:267px" data-img="film2" src="images/film-2.jpg" alt="">
+      <img class="fl-f" style="left:466px" data-img="film3" src="images/film-3.jpg" alt="">
+      <img class="fl-f" style="left:665px" data-img="film4" src="images/film-4.jpg" alt="">
+      <img class="fl-f" style="left:864px" data-img="film5" src="images/film-5.jpg" alt="">
+    </div>
+    <img class="abs fl-bow float" src="images/stickers/film-bow.png" alt="">
+    <img class="abs fl-gold spin-slow" src="images/stickers/film-star.png" alt="">
+  </section>
+
+  <!-- 4. STAMP CARD -->
+  <section class="canvas stamp" id="stamp">
+    <div class="abs sp-paper reveal from-left">
+      <p class="sp-text" data-text="stampLetter"></p>
+    </div>
+    <img class="abs sp-bow float" src="images/stickers/stamp-bow.png" alt="">
+    <img class="abs sp-star1 spin-slow" src="images/stickers/stamp-star1.png" alt="">
+    <img class="abs sp-star2 spin-slow" src="images/stickers/stamp-star2.png" alt="">
+    <img class="abs sp-star3 spin-slow" src="images/stickers/stamp-star3.png" alt="">
+    <img class="abs sp-bears float-slow reveal" src="images/stickers/stamp-bears.png" alt="">
+    <button class="abs sp-cass reveal" id="cassette" type="button" aria-pressed="false" aria-label="Play cassette">
+      <img src="images/stickers/stamp-cassette.png" alt="Cassette tape, click me!">
+    </button>
+    <audio id="music" preload="none"></audio>
+    <img class="abs sp-notes float" src="images/stickers/stamp-notes.png" alt="">
+    <div class="abs sp-pol reveal from-right float">
+      <img data-img="elevator" src="images/photo-elevator.jpg" alt="">
+    </div>
+    <img class="abs sp-heart reveal beat" src="images/stickers/stamp-heart.png" alt="">
+  </section>
+
+</main>
+
+<button class="pe-fab" id="photoEditBtn" type="button" aria-label="Edit card">&#9998;</button>
+
+<div class="pe-modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="pe-card pw-card">
+    <div class="pe-head">
+      <h2 id="pwTitle">Owner only</h2>
+      <button class="pe-close" id="pwClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <form id="pwForm">
+      <p class="pe-note">Enter the password to edit this card.</p>
+      <div class="pw-row">
+        <input type="password" id="pwInput" autocomplete="off" aria-label="Password">
+        <button class="pe-done" type="submit">Unlock</button>
+      </div>
+      <p class="pw-err" id="pwErr" hidden>Wrong password</p>
+    </form>
+  </div>
+</div>
+
+<div class="pe-modal" id="peModal" role="dialog" aria-modal="true" aria-labelledby="peTitle" hidden>
+  <div class="pe-card">
+    <div class="pe-head">
+      <h2 id="peTitle">Edit your card</h2>
+      <button class="pe-close" id="peClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p class="pe-note">Changes are saved in this browser only. Use &lt;br&gt; for a new line in texts.</p>
+    <h3 class="pe-sub">Photos</h3>
+    <div class="pe-list" id="peList"></div>
+    <h3 class="pe-sub">Words</h3>
+    <div class="pe-list" id="peTexts"></div>
+    <h3 class="pe-sub">Music</h3>
+    <div class="pe-list" id="peMusic"></div>
+    <div class="pe-foot">
+      <button class="pe-reset" id="peReset" type="button">Reset everything</button>
+      <button class="pe-done" id="peDone" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
