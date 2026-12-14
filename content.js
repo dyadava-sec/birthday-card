@@ -1,22 +1,22 @@
 /*
   EDIT THIS FILE to change photos and words. Keep the quotes and commas.
-  - images: a path inside the images folder, e.g. 'images/my-photo.jpg'.
-    Upload a new photo to the images folder with that name, then change the path here.
+  - images: a file name next to index.html, e.g. 'my-photo.jpg'.
+    Upload a new photo to the repository with that name, then change the name here.
   - text: the words shown on the page. Use <br> for a new line.
 */
 window.CONTENT = {
   images: {
-    cover:     'images/cover.png',              // full cover artwork (camera, envelope, bouquet, click me!)
-    cupcake:   'images/cupcake.png',
-    bookPhoto: 'images/photo-polaroid.jpg',   // "Favorite person" photo in the book
-    fireplace: 'images/photo-fireplace.jpg',  // first letter photo
-    hug:       'images/photo-hug.jpg',        // second letter photo
-    film1:     'images/film-1.jpg',
-    film2:     'images/film-2.jpg',
-    film3:     'images/film-3.jpg',
-    film4:     'images/film-4.jpg',
-    film5:     'images/film-5.jpg',
-    elevator:  'images/photo-elevator.jpg'    // stamp card photo
+    cover:     'cover.png',              // full cover artwork (camera, envelope, bouquet, click me!)
+    cupcake:   'cupcake.png',
+    bookPhoto: 'photo-polaroid.jpg',   // "Favorite person" photo in the book
+    fireplace: 'photo-fireplace.jpg',  // first letter photo
+    hug:       'photo-hug.jpg',        // second letter photo
+    film1:     'film-1.jpg',
+    film2:     'film-2.jpg',
+    film3:     'film-3.jpg',
+    film4:     'film-4.jpg',
+    film5:     'film-5.jpg',
+    elevator:  'photo-elevator.jpg'    // stamp card photo
   },
   text: {
     cardTitle:    'Happy<br>Birthday',
