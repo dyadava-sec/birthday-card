@@ -19,6 +19,9 @@
   function fit() {
     var z = Math.min(1, window.innerWidth / 1915);
     document.documentElement.style.setProperty('--z', z.toFixed(4));
+    // On phones, push sections apart so scrolling reveals them one by one
+    var gap = window.innerWidth < 768 ? Math.round(window.innerHeight * 0.5 / z) : 0;
+    document.documentElement.style.setProperty('--mgap', gap + 'px');
   }
   fit();
   window.addEventListener('resize', fit);
