@@ -1,6 +1,8 @@
 /* ============ Base ============ */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* Stop iPhone Safari from enlarging text on the scaled-down page */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: #722525;
   color: #f4ecea;
@@ -79,16 +81,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @keyframes bounce-arrow { 0%,100% { translate: 0 0; } 50% { translate: 0 8px; } }
 
-/* While the cover is closed, the page cannot scroll */
+/* While the cover is closed, the page cannot scroll and the cover sits centred */
 html.locked, html.locked body {
   overflow: hidden;
   height: 100%;
 }
-/* Before the cover is clicked, only the cover is visible: no book, no arrow, no hearts */
+html.locked body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+/* Before the cover is clicked, only the cover exists: no book, no arrow, no hearts */
 html.locked .book,
 html.locked .letters,
 html.locked .film,
-html.locked .stamp { visibility: hidden; }
+html.locked .stamp { display: none; }
 html.locked .c-arrow { visibility: hidden; }
 html.locked .hearts-layer { display: none; }
 
