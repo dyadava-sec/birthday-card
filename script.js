@@ -20,7 +20,7 @@
     var z = Math.min(1, window.innerWidth / 1915);
     document.documentElement.style.setProperty('--z', z.toFixed(4));
     // On phones, push sections apart so scrolling reveals them one by one
-    var gap = window.innerWidth < 768 ? Math.round(window.innerHeight * 0.5 / z) : 0;
+    var gap = window.innerWidth < 768 ? Math.round(window.innerHeight * 0.28 / z) : 0;
     document.documentElement.style.setProperty('--mgap', gap + 'px');
   }
   fit();
@@ -143,19 +143,25 @@
   ];
   var STORE_KEY = 'birthday-photos-v1';
 
-  function readStore() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
-  }
-  function writeStore(obj) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); return true; } catch (e) { return false; }
-  }
   function imgFor(key) { return document.querySelector('[data-img="' + key + '"]'); }
+  function savePhoto(key, url, done) { kv('set', 'photo:' + key, url, done || function () {}); }
 
-  // Apply saved photos on load
-  var saved = readStore();
-  PHOTOS.forEach(function (p) {
-    if (saved[p.key]) { var el = imgFor(p.key); if (el) el.src = saved[p.key]; }
-  });
+  // Apply saved photos on load, and move any old localStorage photos
+  // into IndexedDB (frees the small store so wordings save again)
+  (function loadPhotos() {
+    var legacy = {};
+    try { legacy = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) {}
+    PHOTOS.forEach(function (p) {
+      kv('get', 'photo:' + p.key, null, function (url) {
+        if (!url && legacy[p.key]) {
+          url = legacy[p.key];
+          savePhoto(p.key, url);
+        }
+        if (url) { var el = imgFor(p.key); if (el) el.src = url; }
+      });
+    });
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  })();
 
   // Read a picked file, shrink it to 1400px and return a JPEG data URL
   function shrinkPhoto(file, done) {
@@ -192,22 +198,34 @@
   var TEXT_KEY = 'birthday-texts-v1';
   var PASS = 'Vansh@9089';
 
-  function readTexts() {
-    try { return JSON.parse(localStorage.getItem(TEXT_KEY)) || {}; } catch (e) { return {}; }
-  }
+  // Wordings live in IndexedDB too; a small in-memory copy keeps reads instant
+  var textCache = {};
+  function readTexts() { return textCache; }
   function writeTexts(obj) {
-    try { localStorage.setItem(TEXT_KEY, JSON.stringify(obj)); } catch (e) { /* full */ }
+    textCache = obj;
+    kv('set', 'texts', obj, function () {});
   }
   function textEl(key) { return document.querySelector('[data-text="' + key + '"]'); }
 
-  // Apply saved words on load
-  var savedTexts = readTexts();
-  TEXTS.forEach(function (t) {
-    if (savedTexts[t.key] != null) { var el = textEl(t.key); if (el) el.innerHTML = savedTexts[t.key]; }
+  // Apply saved words on load (merging any old localStorage words in)
+  kv('get', 'texts', null, function (stored) {
+    var legacy = {};
+    try { legacy = JSON.parse(localStorage.getItem(TEXT_KEY)) || {}; } catch (e) {}
+    textCache = stored || {};
+    var moved = false;
+    Object.keys(legacy).forEach(function (k) {
+      if (textCache[k] == null) { textCache[k] = legacy[k]; moved = true; }
+    });
+    if (moved) kv('set', 'texts', textCache, function () {});
+    try { localStorage.removeItem(TEXT_KEY); } catch (e) {}
+    TEXTS.forEach(function (t) {
+      if (textCache[t.key] != null) { var el = textEl(t.key); if (el) el.innerHTML = textCache[t.key]; }
+    });
   });
 
-  // Custom music lives in IndexedDB (big files don't fit in localStorage)
-  function musicDb(mode, blob, done) {
+  // All editor changes live in IndexedDB: it holds far more than localStorage,
+  // so photos and wordings never stop saving.
+  function kv(mode, key, val, done) {
     try {
       var open = indexedDB.open('birthday-db', 1);
       open.onupgradeneeded = function () { open.result.createObjectStore('kv'); };
@@ -216,12 +234,13 @@
         var db = open.result;
         var tx = db.transaction('kv', mode === 'get' ? 'readonly' : 'readwrite');
         var st = tx.objectStore('kv');
-        var rq = mode === 'get' ? st.get('music') : (mode === 'set' ? st.put(blob, 'music') : st.delete('music'));
+        var rq = mode === 'get' ? st.get(key) : (mode === 'set' ? st.put(val, key) : st.delete(key));
         rq.onsuccess = function () { done(mode === 'get' ? rq.result : true); };
         rq.onerror = function () { done(null); };
       };
     } catch (e) { done(null); }
   }
+  function musicDb(mode, blob, done) { kv(mode, 'music', blob, done); }
 
   // If the owner uploaded a song in this browser, play that one
   musicDb('get', null, function (blob) {
@@ -386,14 +405,15 @@
         var el = imgFor(key);
         if (el) el.src = url;
         if (thumb) thumb.src = url;
-        var s = readStore();
-        s[key] = url;
-        writeStore(s); // if the browser is full, the photo still shows until the page closes
+        savePhoto(key, url);
       });
     });
 
     document.getElementById('peReset').addEventListener('click', function () {
       try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(TEXT_KEY); } catch (e) { /* ignore */ }
+      textCache = {};
+      kv('del', 'texts', null, function () {});
+      PHOTOS.forEach(function (p) { kv('del', 'photo:' + p.key, null, function () {}); });
       PHOTOS.forEach(function (p) { var el = imgFor(p.key); if (el) el.src = p.src; });
       TEXTS.forEach(function (t) {
         var el = textEl(t.key);
